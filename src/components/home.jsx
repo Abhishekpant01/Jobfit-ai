@@ -21,7 +21,7 @@ const Home = ({ searchTerm = "" }) => {
       {filteredCategories.map((category) => (
         <Link
           key={category.name}
-          to={`/categories/${category.slug}`}
+          to={`/explore/${category.slug}`}
           className="group flex min-w-0 flex-col items-center text-center"
         >
           <div className="flex aspect-square w-full max-w-36 items-center justify-center p-2 sm:max-w-40 sm:p-3">

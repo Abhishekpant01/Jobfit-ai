@@ -22,7 +22,7 @@ const MyOrders = () => {
   return (
     <section className="mx-auto max-w-5xl px-4 py-7 sm:px-6 sm:py-10">
       <header className="mb-7 border-b border-slate-200 pb-5">
-        <Link to="/categories" className="mb-4 inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-emerald-800">
+        <Link to="/explore" className="mb-4 inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-emerald-800">
           <ArrowLeft size={17} /> Continue shopping
         </Link>
         <p className="text-sm text-slate-500">Your purchases</p>
@@ -31,7 +31,7 @@ const MyOrders = () => {
       {orders.length === 0 ? (
         <div className="border-y border-slate-200 py-12 text-center">
           <p className="text-slate-700">You have not ordered anything yet.</p>
-          <Link to="/categories" className="mt-4 inline-block text-sm font-semibold text-emerald-800 underline underline-offset-4">
+          <Link to="/explore" className="mt-4 inline-block text-sm font-semibold text-emerald-800 underline underline-offset-4">
             Start shopping
           </Link>
         </div>

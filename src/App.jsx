@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, useLocation, Navigate, useParams } from "react-router-dom";
 import Layout from "./layout";
 import HomePage from "./pages/Home";
 import CategoriesPage from "./pages/Categoriespage";
@@ -24,6 +24,11 @@ const ScrollToTop = () => {
   return null;
 };
 
+const LegacyCategoryRedirect = () => {
+  const { categorySlug } = useParams();
+  return <Navigate to={`/explore/${categorySlug}`} replace />;
+};
+
 function App() {
   return (
     <>
@@ -32,8 +37,10 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route element={<Layout />}>
           <Route path="/" element={<HomePage />} />
-          <Route path="/categories" element={<CategoriesPage />} />
-          <Route path="/categories/:categorySlug" element={<CategoryProducts />} />
+          <Route path="/explore" element={<CategoriesPage />} />
+          <Route path="/explore/:categorySlug" element={<CategoryProducts />} />
+          <Route path="/categories" element={<Navigate to="/explore" replace />} />
+          <Route path="/categories/:categorySlug" element={<LegacyCategoryRedirect />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/orders" element={<MyOrders />} />
           <Route path="/profile" element={<CustomerProfile />} />

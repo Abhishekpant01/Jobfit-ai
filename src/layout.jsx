@@ -8,8 +8,8 @@ const Layout = () => {
   const { pathname } = useLocation();
   const [searchTerm, setSearchTerm] = useState("");
   const active =
-    pathname.startsWith("/categories")
-      ? "categories"
+    pathname.startsWith("/explore") || pathname.startsWith("/categories")
+      ? "explore"
       : pathname.startsWith("/cart")
       ? "cart"
       : pathname.startsWith("/orders")

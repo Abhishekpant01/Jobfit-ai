@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 const BottomNav = ({ active = "home" }) => {
   const items = [
     { key: "home", label: "Home", icon: Home, href: "/" },
-    { key: "categories", label: "Categories", icon: LayoutGrid, href: "/categories" },
+    { key: "explore", label: "Explore", icon: LayoutGrid, href: "/explore" },
     { key: "orders", label: "My Orders", icon: Package, href: "/orders" },
     { key: "profile", label: "Profile", icon: User, href: "/profile" },
   ];

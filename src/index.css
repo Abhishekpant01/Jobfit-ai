@@ -16,3 +16,13 @@ body {
   background: linear-gradient(180deg, #f1fdf5 0%, #f8fafc 28%, #ffffff 100%);
   color: #0f172a;
 }
+
+@keyframes slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}

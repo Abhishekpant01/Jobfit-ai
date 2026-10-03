@@ -29,7 +29,7 @@ const AdminLayout = () => {
 
   return (
     <div className="min-h-screen bg-[#f6f7f5] text-slate-900">
-      <header className="border-b border-emerald-950/10 bg-[linear-gradient(110deg,_#123e32,_#1c5945_60%,_#267052)] text-white">
+      <header className="border-b border-[#10392d] bg-[#174b3b] text-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
           <div>
             <div>
@@ -47,30 +47,39 @@ const AdminLayout = () => {
           </button>
         </div>
       </header>
-      <main className="mx-auto min-h-[calc(100vh-8rem)] max-w-6xl px-4 py-6 pb-28 sm:px-6 sm:py-8">
-        <Outlet context={{
-          orders,
-          setOrders,
-          products,
-          setProducts,
-          profile,
-          setProfile,
-        }} />
-      </main>
-      <AdminBottomNav />
+      <div className="mx-auto flex w-full max-w-7xl items-stretch">
+        <AdminBottomNav />
+        <main className="min-h-[calc(100vh-4rem)] min-w-0 flex-1 px-4 py-6 pb-28 sm:px-6 sm:py-8 lg:pb-8">
+          <Outlet context={{
+            orders,
+            setOrders,
+            products,
+            setProducts,
+            profile,
+            setProfile,
+          }} />
+        </main>
+      </div>
       {confirmSignOut && (
-        <section role="alertdialog" aria-labelledby="signout-title" className="fixed inset-x-4 bottom-24 z-[80] mx-auto max-w-md border border-slate-200 bg-white p-4 shadow-[0_12px_40px_rgba(15,23,42,0.2)] md:inset-x-auto md:bottom-6 md:right-6">
-            <h2 id="signout-title" className="text-sm font-bold text-slate-900">Sign out of admin?</h2>
-            <p className="mt-1 text-sm leading-6 text-slate-600">Are you sure you want to sign out?</p>
-            <div className="mt-3 flex justify-end gap-2">
-              <button type="button" onClick={() => setConfirmSignOut(false)} className="rounded-md border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+        <div className="fixed inset-0 z-[80] grid place-items-center bg-slate-950/35 p-4">
+          <section
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="signout-title"
+            className="w-full max-w-sm rounded-xl border border-slate-200 bg-white p-5 shadow-[0_20px_60px_rgba(15,23,42,0.25)]"
+          >
+            <h2 id="signout-title" className="text-base font-bold text-slate-900">Sign out of admin?</h2>
+            <p className="mt-2 text-sm leading-6 text-slate-600">Are you sure you want to sign out?</p>
+            <div className="mt-5 flex justify-end gap-2">
+              <button type="button" onClick={() => setConfirmSignOut(false)} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
                 Stay
               </button>
-              <button type="button" onClick={() => navigate("/login")} className="rounded-md bg-[#174b3b] px-3 py-2 text-sm font-semibold text-white hover:bg-[#10392d]">
+              <button type="button" onClick={() => navigate("/login")} className="rounded-lg bg-[#174b3b] px-4 py-2 text-sm font-semibold text-white hover:bg-[#10392d]">
                 Sign out
               </button>
             </div>
           </section>
+        </div>
       )}
     </div>
   );

@@ -11,7 +11,7 @@ const Ads = () => {
   useEffect(() => {
     const timer = window.setInterval(() => {
       setActiveIndex((index) => (index + 1) % ads.length);
-    }, 4500);
+    }, 3000);
 
     return () => window.clearInterval(timer);
   }, []);
