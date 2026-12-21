@@ -1,17 +1,38 @@
-# React + Vite
+# QuickKart
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Run locally
 
-Currently, two official plugins are available:
+```bash
+npm install
+npm run dev
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Gemini resume analysis
 
-## React Compiler
+Add your Gemini API key to `.env.local` or `.env` in the project root:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```env
+GEMINI_API_KEY=your_api_key
+```
 
-## Expanding the ESLint configuration
+Analysis uses Gemini by default. PDF resumes are uploaded to the server and sent to Gemini with the job description; DOCX and TXT resumes are extracted as text before analysis. The app uses `gemini-3.6-flash` by default; set `GEMINI_MODEL` to override it. Results show an ATS score, a side-by-side PDF preview, and an AI response covering role fit, matching skills, gaps, ATS/readability blockers, and writing suggestions. When the resume-to-job match is at least 50%, the same analysis also generates at least 20 personalized expected interview questions; lower matches get feedback explaining the mismatch without questions. The app provides feedback only and does not change the resume.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-"# Quickkart" 
+## MongoDB analysis history
+
+Set `MONGODB_URI` in `.env.local` or `.env` using the connection string format shown in `.env.example`. `MONGODB_DB` is optional and defaults to `career_board`. Signed-in users' ATS scores, feedback, and expected questions are saved in MongoDB history; raw resumes and job descriptions are not stored. Without a MongoDB URI, analysis still works but is not saved.
+
+To test without sending Gemini requests, set `GEMINI_MOCK_MODE=true` in `.env.local`; demo mode is only available in development. On a browser's first visit, the welcome voice plays after the first click or key press because browsers block automatic audio until user interaction.
+
+## Google sign-in
+
+Set these Supabase project values in `.env.local` or `.env`:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
+```
+
+In Supabase, enable Google under **Authentication → Providers → Google** and add the OAuth client ID and secret from Google Cloud. Add your local and deployed app origins to Supabase's **Authentication → URL Configuration → Redirect URLs** (for example, `http://localhost:3000/**` and `https://your-domain.example/**`). Also configure the Supabase callback URL shown on the Google provider settings page in Google Cloud.
+
+Guests can view the app, but using a workspace feature opens the Google sign-in prompt. Resume analysis also verifies the Supabase session on the server.
+"# Jobfit-ai" 
