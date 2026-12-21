@@ -1,4 +1,4 @@
-# QuickKart
+# Jobfit ai
 
 ## Run locally
 
