@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
@@ -415,7 +416,7 @@ export default function WelcomeSection() {
     >
         <aside className="sidebar" id="career-sidebar" aria-label="Career tools">
           <div className="sidebar-header">
-            <a className="brand" href="#" aria-label="Job Fit AI home">
+            <Link className="brand" href="/" aria-label="Job Fit AI home">
               <Image
                 src="/job-fit-ai-logo.png"
                 alt="Job Fit AI"
@@ -425,7 +426,7 @@ export default function WelcomeSection() {
                 unoptimized
                 className="brand-logo"
               />
-            </a>
+            </Link>
           </div>
           <nav className="tool-navigation" aria-label="Workspace navigation">
             {pages.map(({ label, icon: Icon }) => (
