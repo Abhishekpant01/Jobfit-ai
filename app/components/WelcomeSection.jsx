@@ -416,12 +416,12 @@ export default function WelcomeSection() {
     >
         <aside className="sidebar" id="career-sidebar" aria-label="Career tools">
           <div className="sidebar-header">
-            <Link className="brand" aria-label="Job Fit AI home">
+            <Link className="brand" href="/" aria-label="Job Fit AI home">
               <Image
                 src="/job-fit-ai-logo.png"
                 alt="Job Fit AI"
-                width={210}
-                height={140}
+                width={160}
+                height={100}
                 priority
                 unoptimized
                 className="brand-logo"
